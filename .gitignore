@@ -54,6 +54,7 @@ ENV/
 
 # rust / tauri 构建产物
 src-tauri/target/
+src-tauri/target-build/
 src-tauri/gen/
 node_modules/
 dist/

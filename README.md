@@ -19,6 +19,23 @@
 
 ---
 
+## Windows 安装包（PillowSinger Studio）
+
+在 [Releases](https://github.com/yxpil/PillowSinger/releases) 下载 `PillowSinger Studio_x.y.z_x64-setup.exe`（NSIS，约 15 MB，逐用户安装，无需管理员）。
+
+安装包**只含程序本体**（桌面外壳 + 前端 + Python 后端源码），模型与 Python 依赖都不打包：
+
+| 首次启动阶段 | 做什么 | 体积 |
+| --- | --- | --- |
+| 运行环境 | `tools/bootstrap_runtime.ps1` 创建 `runtime\` 便携 Python 3.11 并安装依赖（有 NVIDIA 卡时装 CUDA 版 torch） | 约 1–3 GB |
+| 模型 | 后端启动后自动从魔搭 / HF 镜像补齐：`G_14000_infer.pth`(352 MB)、`config.json`、`checkpoint_best_legacy_500.pt`(181 MB)、`rmvpe.pt`（可选） | 约 530 MB |
+
+- 下载支持断点续传，失败会自动重试；进度见 `GET /api/models/download`，日志在安装目录 `work\bootstrap.log`。
+- `rmvpe.pt` 只在魔搭仓库 `Yxpilow/MOREVits-44k-base` 里存在对应版本时自动下载：HF 上的同名权重缺 `unet.tf` 层，装载会失败，因此程序在缺 RMVPE 时自动回退到 praat/PM 音高提取，换声仍然可用（音高线条略逊）。
+- 开发环境（直接用源码跑）不受影响：`python server/main.py` 仍会读取本地 `models\`、`pretrain\`。
+
+---
+
 ## 这是什么
 
 MOREVits 不是一个新模型，而是把 so-vits-svc 4.0 里**和“声音活不活、像不像”直接相关的部分**重做了一遍：
