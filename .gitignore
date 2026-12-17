@@ -1,0 +1,65 @@
+# --- data / weights (never publish these) ---
+dataset/
+dataset_raw/
+raw/
+results/
+logs/
+checkpoints/
+trained/
+models/
+models_backup/
+pre_trained_model/
+release_packs/
+*.pth
+*.pt
+*.onnx
+*.npy
+*.pkl
+!pretrain/units_k128.npy
+
+# large pretrained encoders (download separately, see README)
+pretrain/checkpoint_best_legacy_500.pt
+pretrain/hubert-soft-0d54a1f4.pt
+pretrain/medium.pt
+pretrain/rmvpe.pt
+pretrain/fcpe.pt
+pretrain/nsf_hifigan/model
+pretrain/nsf_hifigan/model/
+
+# user-specific files
+filelists/
+configs/config.json
+configs/config.yaml
+tts.wav
+inference/chunks_temp.json
+logs/
+*.log
+
+# PillowSinger
+work/
+# 首次启动引导生成的便携 Python 运行环境（体积很大，不随代码发布）
+runtime/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+workenv/
+ENV/
+*.egg-info/
+.ipynb_checkpoints/
+.mypy_cache/
+.pytest_cache/
+
+# rust / tauri 构建产物
+src-tauri/target/
+src-tauri/gen/
+node_modules/
+dist/
+
+# editors / os
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+[package]
+name = "pillowsinger-studio"
+version = "0.14.0"
+description = "PillowSinger Studio —— 多轨歌声合成工作站的 Tauri 桌面外壳与 Rust 工具"
+authors = ["Yxpilow"]
+edition = "2021"
+license = "MIT"
+default-run = "pillowsinger-studio"
+
+[[bin]]
+name = "pillowsinger-studio"
+path = "src/main.rs"
+
+# Rust 优化组件：纯标准库的 WAV 波形/电平统计 CLI（被后端可选调用，或单独使用）
+[[bin]]
+name = "ps-audio-stats"
+path = "src/bin/ps_audio_stats.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["devtools"] }
+# 单实例插件（v2.tauri.org.cn/plugin/single-instance）：第二次启动时把参数转交给已运行实例并聚焦窗口
+tauri-plugin-single-instance = "2"
+# 系统原生文件/文件夹对话框（v2.tauri.org.cn/plugin/dialog）：由 Rust 侧封装成 pick_files / pick_save_path 命令
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "PillowSinger Studio",
+  "version": "0.14.0",
+  "identifier": "com.yxpilow.pillowsinger",
+  "build": {
+    "frontendDist": "../app",
+    "devUrl": "http://127.0.0.1:7865/",
+    "beforeDevCommand": "",
+    "beforeBuildCommand": ""
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "splash",
+        "title": "PillowSinger Studio",
+        "url": "desktop_boot.html",
+        "width": 880,
+        "height": 520,
+        "resizable": false,
+        "fullscreen": false,
+        "center": true,
+        "decorations": false,
+        "transparent": false,
+        "shadow": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": true,
+        "focus": true,
+        "dragDropEnabled": false,
+        "zoomHotkeysEnabled": false
+      },
+      {
+        "label": "main",
+        "title": "PillowSinger Studio",
+        "url": "about:blank",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1120,
+        "minHeight": 720,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "decorations": false,
+        "transparent": false,
+        "shadow": true,
+        "visible": false,
+        "dragDropEnabled": true,
+        "zoomHotkeysEnabled": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "category": "Music",
+    "shortDescription": "PillowSinger Studio 多轨歌声合成工作站",
+    "longDescription": "PillowSinger Studio：MIPIIL / MOREVits 编曲与换声、VITS / so-vits-svc 音色、插件化效果器、人声转录（歌词/拼音/MIDI/伴奏）、音色训练与 .PLNP 音色包、专辑导出。",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": ["psproj"],
+        "name": "PillowSinger Project",
+        "description": "PillowSinger 工程压缩包（.psproj）",
+        "role": "Editor",
+        "mimeType": "application/x-pillowsinger-project"
+      }
+    ],
+    "resources": {
+      "../server": "server",
+      "../app": "app",
+      "../tools": "tools",
+      "../modules": "modules",
+      "../inference": "inference",
+      "../vencoder": "vencoder",
+      "../vdecoder": "vdecoder",
+      "../cluster": "cluster",
+      "../diffusion": "diffusion",
+      "../configs_template": "configs_template",
+      "../edgetts": "edgetts",
+      "../patches": "patches",
+      "../pretrain/units_k128.npy": "pretrain/units_k128.npy",
+      "../pretrain/meta.py": "pretrain/meta.py",
+      "../requirements.txt": "requirements.txt",
+      "../requirements_singer.txt": "requirements_singer.txt",
+      "../LICENSE": "LICENSE",
+      "../README.md": "README.md",
+      "../README_PillowSinger.md": "README_PillowSinger.md",
+      "../auto_slicer.py": "auto_slicer.py",
+      "../compress_model.py": "compress_model.py",
+      "../data_utils.py": "data_utils.py",
+      "../export_index_for_onnx.py": "export_index_for_onnx.py",
+      "../flask_api.py": "flask_api.py",
+      "../flask_api_full_song.py": "flask_api_full_song.py",
+      "../inference_main.py": "inference_main.py",
+      "../models.py": "models.py",
+      "../onnx_export.py": "onnx_export.py",
+      "../onnx_export_speaker_mix.py": "onnx_export_speaker_mix.py",
+      "../preprocess_flist_config.py": "preprocess_flist_config.py",
+      "../preprocess_hubert_f0.py": "preprocess_hubert_f0.py",
+      "../resample.py": "resample.py",
+      "../sami.py": "sami.py",
+      "../spkmix.py": "spkmix.py",
+      "../train.py": "train.py",
+      "../train_diff.py": "train_diff.py",
+      "../train_index.py": "train_index.py",
+      "../tts.py": "tts.py",
+      "../tts_voices.py": "tts_voices.py",
+      "../utils.py": "utils.py",
+      "../wav_upload.py": "wav_upload.py",
+      "../webUI.py": "webUI.py"
+    }
+  }
+}

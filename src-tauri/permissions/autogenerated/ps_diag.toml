@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ps-diag"
+description = "Enables the ps_diag command without any pre-configured scope."
+commands.allow = ["ps_diag"]
+
+[[permission]]
+identifier = "deny-ps-diag"
+description = "Denies the ps_diag command without any pre-configured scope."
+commands.deny = ["ps_diag"]

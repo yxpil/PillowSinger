@@ -1,0 +1,46 @@
+# MOREVits — Python 3.11 (tested on 3.11.15, Windows 11 + RTX 5060 Ti / sm_120)
+#
+# torch is NOT pinned here on purpose: Blackwell (sm_120) needs CUDA 12.8 wheels.
+# Install it first, e.g.
+#   uv pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.7.1 torchaudio==2.7.1
+#
+# Core audio / DSP
+numpy==1.26.4
+scipy==1.10.0
+librosa==0.9.1
+SoundFile==0.12.1
+pyworld
+praat-parselmouth
+torchcrepe
+scikit-maad
+resampy
+matplotlib
+
+# Model / training
+fairseq==0.12.2
+transformers
+einops
+local_attention
+faiss-cpu
+tensorboard
+tensorboardX
+
+# Utilities
+tqdm
+rich
+loguru
+pyyaml
+setuptools==69.5.1        # librosa 0.9.1 still imports pkg_resources
+
+# WebUI
+gradio==6.33.0
+pandas
+
+# Optional: TTS text-to-speech tab, REST API, ONNX export
+edge-tts
+langdetect
+# Flask
+# Flask_Cors
+# onnx
+# onnxsim
+# onnxoptimizer

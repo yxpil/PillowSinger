@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-probe-paths"
+description = "Enables the probe_paths command without any pre-configured scope."
+commands.allow = ["probe_paths"]
+
+[[permission]]
+identifier = "deny-probe-paths"
+description = "Denies the probe_paths command without any pre-configured scope."
+commands.deny = ["probe_paths"]

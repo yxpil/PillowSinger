@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PillowSinger Studio</title>
+<style>
+  :root {
+    --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    --mono: Consolas, "Cascadia Mono", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { background: #f2f1ee; color: #1c1e22; font: 12.5px/1.4 var(--font); -webkit-font-smoothing: antialiased; user-select: none; }
+  /* 与工作台内置启动画面（index.html #bootSplash）同一套视觉：左信息 + 右启动图，窗口尺寸即卡片尺寸，无黑边 */
+  .boot-card { width: 100vw; height: 100vh; display: flex; overflow: hidden; background: #f2f1ee; color: #1c1e22; border: 1px solid #dcdad4; }
+  .boot-left { flex: 1 1 54%; min-width: 0; display: flex; flex-direction: column; padding: 30px 30px 16px; }
+  .boot-brand { display: flex; align-items: center; gap: 11px; }
+  .boot-logo { width: 42px; height: 42px; border-radius: 10px; flex: none; }
+  .boot-titles { display: flex; flex-direction: column; line-height: 1.25; }
+  .boot-titles b { font-size: 19px; font-weight: 700; letter-spacing: 0.2px; color: #17191d; }
+  .boot-ver { font-size: 10.5px; color: #71747a; letter-spacing: 0.2px; }
+  .boot-tag { font-size: 11px; color: #6a6d73; margin-top: 8px; }
+  .boot-status { font-size: 13.5px; font-weight: 600; color: #23262b; margin-top: 20px; }
+  .boot-bar { height: 4px; border-radius: 2px; background: #d9d7d1; margin: 7px 0 12px; overflow: hidden; }
+  .boot-bar i { display: block; height: 100%; width: 12%; background: #2f6fed; border-radius: 2px; transition: width 0.22s ease; }
+  .boot-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 0; overflow: hidden; }
+  .boot-steps li { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: #7d8086; height: 20px; }
+  .bst-dot { width: 8px; height: 8px; border-radius: 50%; background: #c9c7c1; flex: none; }
+  .bst-name { flex: none; }
+  .bst-detail { margin-left: auto; font-size: 10.5px; color: #8b8e94; font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
+  .boot-steps li.active { color: #23262b; font-weight: 600; }
+  .boot-steps li.active .bst-dot { background: #2f6fed; }
+  .boot-steps li.done { color: #3c4045; }
+  .boot-steps li.done .bst-dot { background: #2f9e6a; }
+  .boot-steps li.warn { color: #7a5a1c; }
+  .boot-steps li.warn .bst-dot { background: #c98a2b; }
+  .boot-steps li.err { color: #8e2f23; }
+  .boot-steps li.err .bst-dot { background: #c9503f; }
+  .boot-msg { font-size: 10.5px; color: #8a8d92; min-height: 15px; margin: 4px 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .boot-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 10px; color: #8d9095; border-top: 1px solid #e0ded8; padding-top: 8px; }
+  .boot-right { flex: 0 0 46%; min-width: 0; background: #dfe4ea; }
+  .boot-right img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+</style>
+</head>
+<body class="boot-card">
+  <div class="boot-left">
+    <div class="boot-brand">
+      <img class="boot-logo" src="icons/favicon-64x64.png" alt="" draggable="false">
+      <div class="boot-titles"><b>PillowSinger Studio</b><span class="boot-ver">v0.14.0 · Multitrack Singing Workstation</span></div>
+    </div>
+    <div class="boot-tag">多轨歌声合成工作站 · 编曲 / 剪辑 / 歌声合成 / AI Agent</div>
+    <div class="boot-status" id="sStatus">正在启动本地引擎…</div>
+    <div class="boot-bar"><i id="sBar"></i></div>
+    <ol class="boot-steps" id="sSteps">
+      <li data-s="ui" class="done"><i class="bst-dot"></i><span class="bst-name">界面与偏好</span><span class="bst-detail">就绪</span></li>
+      <li data-s="runtime"><i class="bst-dot"></i><span class="bst-name">运行环境</span><span class="bst-detail">检查中…</span></li>
+      <li data-s="server" class="active"><i class="bst-dot"></i><span class="bst-name">本地引擎</span><span class="bst-detail">启动中…</span></li>
+      <li data-s="plugins"><i class="bst-dot"></i><span class="bst-name">插件自检与冲突检测</span><span class="bst-detail">等待</span></li>
+      <li data-s="engine"><i class="bst-dot"></i><span class="bst-name">音色模型</span><span class="bst-detail">等待</span></li>
+      <li data-s="ready"><i class="bst-dot"></i><span class="bst-name">进入工作区</span><span class="bst-detail">等待</span></li>
+    </ol>
+    <div class="boot-msg" id="sMsg"></div>
+    <div class="boot-foot"><span>© 2026 Yxpilow · 与 AI 协作开发 · AGPL-3.0</span></div>
+  </div>
+  <div class="boot-right"><img src="icons/splash.jpg" alt="PillowSinger splash" draggable="false"></div>
+<script>
+  // 供 Rust 外壳调用：更新步骤 / 状态 / 进度
+  window.__bs = function (o) {
+    o = o || {};
+    if (o.step) {
+      var li = document.querySelector('#sSteps li[data-s="' + o.step + '"]');
+      if (li) {
+        if (o.state) li.className = o.state;
+        var d = li.querySelector('.bst-detail');
+        if (d && o.detail != null) d.textContent = o.detail;
+      }
+    }
+    if (o.status != null) document.getElementById('sStatus').textContent = o.status;
+    if (o.bar != null) document.getElementById('sBar').style.width = o.bar + '%';
+    if (o.msg != null) document.getElementById('sMsg').textContent = o.msg;
+    if (o.err) {
+      document.getElementById('sStatus').style.color = '#8e2f23';
+      document.getElementById('sMsg').style.color = '#8e2f23';
+      document.getElementById('sBar').style.background = '#c9503f';
+    }
+  };
+</script>
+</body>
+</html>

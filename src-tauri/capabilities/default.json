@@ -1,0 +1,34 @@
+{
+  "identifier": "default",
+  "description": "PillowSinger Studio 主窗口权限：本地引擎页面（127.0.0.1:7865）可调用自绘标题栏的窗口控制命令与桌面端 Rust 命令（原生文件对话框 / 本机文件读写 / 后端状态）",
+  "windows": ["main"],
+  "remote": {
+    "urls": ["http://127.0.0.1:7865", "http://127.0.0.1:7865/*", "http://127.0.0.1:7865/**"]
+  },
+  "permissions": [
+    "core:default",
+    "core:window:allow-minimize",
+    "core:window:allow-maximize",
+    "core:window:allow-unmaximize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-destroy",
+    "core:window:allow-start-dragging",
+    "core:window:allow-start-resize-dragging",
+    "core:window:allow-is-maximized",
+    "core:window:allow-is-minimized",
+    "core:window:allow-set-focus",
+    "allow-backend-url",
+    "allow-backend-status",
+    "allow-restart-backend",
+    "allow-take-project-arg",
+    "allow-ps-diag",
+    "allow-pick-files",
+    "allow-pick-save-path",
+    "allow-reveal-path",
+    "allow-open-path",
+    "allow-read-local-file",
+    "allow-write-local-file",
+    "allow-probe-paths"
+  ]
+}

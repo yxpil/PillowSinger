@@ -1,0 +1,52 @@
+{
+  "id": "example_sub",
+  "name": "示例：低音 Sub 生成器",
+  "category": "扩展",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "kind": "generator",
+  "description": "第三方生成器示例（kind=generator）：生成带二次谐波的低频正弦 Sub 低音，带 5 ms 淡入淡出。",
+  "permissions": [
+    "dsp.write",
+    "params",
+    "log"
+  ],
+  "params": [
+    {
+      "id": "freq",
+      "label": "基频",
+      "min": 40,
+      "max": 200,
+      "step": 1,
+      "default": 55,
+      "unit": "Hz"
+    },
+    {
+      "id": "harmonic",
+      "label": "二次谐波",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.3,
+      "unit": ""
+    },
+    {
+      "id": "amp",
+      "label": "幅度",
+      "min": 0,
+      "max": 0.8,
+      "step": 0.01,
+      "default": 0.35,
+      "unit": ""
+    },
+    {
+      "id": "length",
+      "label": "时长",
+      "min": 0.25,
+      "max": 8,
+      "step": 0.25,
+      "default": 2,
+      "unit": "s"
+    }
+  ]
+}
