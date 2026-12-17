@@ -1,4 +1,4 @@
-# PillowSinger Studio 首次启动运行时引导（Windows / PowerShell 5+）
+﻿# PillowSinger Studio 首次启动运行时引导（Windows / PowerShell 5+）
 # 作用：在安装目录下创建 runtime\ 便携 Python 环境并装好依赖。
 # 安装包内不含模型与 Python 依赖：模型由后端启动时从魔搭 / HF 镜像自动下载（见 server/models_download.py）。
 # 用法：powershell -NoProfile -ExecutionPolicy Bypass -File tools\bootstrap_runtime.ps1 [-Root <安装目录>]
